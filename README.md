@@ -5,7 +5,7 @@ A small self-hosted replacement for the discontinued Gigaset **Info Services** (
 <p>
   <img src="media/Gigaset_was_loopt.jpg" width="260" alt="Handset screensaver: date, temperature, weather, rain forecast and 'Was loopt'">
   <img src="media/Gigaset_was+vaat_loopt.jpg" width="260" alt="Handset screensaver with two status lines: 'Was loopt' and 'Vaatwas loopt'">
-  <img src="media/Gigaset_was+vaat_klaar.jpg" width="260" alt="Handset screensaver with 'Was klaar' and 'Vaatwas klaar'">
+  <img src="media/Gigaset_was+vaat_klaar_v2.jpg" width="260" alt="Handset screensaver with 'Was klaar' and 'Vaatwas klaar'">
 </p>
 
 The texts on the handset are in Dutch ("Was loopt" = washing machine running, "klaar" = done, "Droog tot 22:00" = dry until 22:00). The status texts come from Home Assistant, so you can use any language there. The weather texts are in `app.py`.
