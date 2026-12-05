@@ -125,4 +125,4 @@ Every page sent to a handset is written to the container log, together with the 
 
 ## License
 
-No license yet. This project builds on [git-moiseev/gigaset-info](https://github.com/git-moiseev/gigaset-info), which has no license at the moment. We have asked its author about that. Once that is settled, this project will get a matching license.
+No license yet. This project builds on [git-moiseev/gigaset-info](https://github.com/git-moiseev/gigaset-info), which has no license at the moment. We are asking its author about that. Once that is settled, this project will get a matching license.
