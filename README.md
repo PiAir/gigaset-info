@@ -45,7 +45,7 @@ Measured with a test page (`TEST_PAGE=1`) on a Comfort 550HX. Other handsets may
 ### 1. Container
 
 ```sh
-cp example.env .env        # fill in LAT, LON and HA_TOKEN
+cp example.env .env        # fill in LAT, LON, HA_URL and HA_TOKEN
 docker compose up -d
 curl http://localhost:8100/info/request.do
 ```
@@ -65,7 +65,7 @@ curl http://localhost:8100/info/request.do
 
 ### 4. Home Assistant
 
-Create a Home Assistant user without admin rights, for example `gigaset-info`, and a **long-lived access token** for it. Put the token in `.env` as `HA_TOKEN`.
+Create a Home Assistant user without admin rights, for example `gigaset-info`, and a **long-lived access token** for it. Put the token in `.env` as `HA_TOKEN`, and the Home Assistant address as `HA_URL`.
 
 Then create a template sensor `sensor.gigaset_ticker` whose state is the text for the handset, with lines separated by ` | `. Keep **each line at 16 characters or fewer**. Example:
 

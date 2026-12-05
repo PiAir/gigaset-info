@@ -2,9 +2,9 @@
 # app.py staat naast dit bestand; de container installeert bij het starten Flask.
 # Geen eigen image: pas als de opzet bevalt een GHCR-image maken.
 services:
-  gigaset-info-test:
+  gigaset-info-HA:
     image: python:3.12-slim
-    container_name: gigaset-info-test
+    container_name: gigaset-info-HA
     working_dir: /app
     volumes:
       - ./:/app:ro   # hele map, niet één bestand: anders ziet de container een vervangen app.py soms niet
@@ -18,10 +18,9 @@ services:
       # Layout testen zonder HA. LET OP: DEMO_LINES gaat vóór HA; weghalen zodra HA_TOKEN er is:
       # DEMO_LINES: "Was klaar 14:32|Vaatwas klaar"
       # Home Assistant:
-      HA_URL: "http://192.168.0.130:8123"
       HA_ENTITY: "sensor.gigaset_ticker"
       MAX_STATUS_LINES: "4"          # was, droger, vaat + straks een 4e apparaat
-      # HA_TOKEN: "<long-lived token van gebruiker gigaset-info>"   # in .env, niet in git
+      # HA_URL en HA_TOKEN staan in .env (zie example.env), niet in git
       # HA_HANDSETS: "03A204D344"   # alleen deze handset(s) tonen HA-regels; leeg = alle
       # DEGREE_SIGN: ""             # als ° niet goed op de handset komt
     command: >
