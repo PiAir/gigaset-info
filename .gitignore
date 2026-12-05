@@ -1,0 +1,7 @@
+# Secrets (HA token, location)
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
