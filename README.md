@@ -122,3 +122,7 @@ Every page sent to a handset is written to the container log, together with the 
 
 - [swenske/gigaset-directory](https://github.com/swenske/gigaset-directory): a self-hosted online phonebook for Gigaset IP bases. It replaces another discontinued Gigaset.net service and works well alongside this project.
 - [uneubauer/Gigaset-InfoDienst](https://github.com/uneubauer/Gigaset-InfoDienst) and [tvogel/local-gigaset-info-center](https://github.com/tvogel/local-gigaset-info-center): other Info Services replacements (weather only).
+
+## License
+
+No license yet. This project builds on [git-moiseev/gigaset-info](https://github.com/git-moiseev/gigaset-info), which has no license at the moment. We have asked its author about that. Once that is settled, this project will get a matching license.

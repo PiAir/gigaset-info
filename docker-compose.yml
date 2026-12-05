@@ -21,7 +21,7 @@ services:
       HA_ENTITY: "sensor.gigaset_ticker"
       MAX_STATUS_LINES: "4"          # was, droger, vaat + straks een 4e apparaat
       # HA_URL en HA_TOKEN staan in .env (zie example.env), niet in git
-      # HA_HANDSETS: "03A204D344"   # alleen deze handset(s) tonen HA-regels; leeg = alle
+      # HA_HANDSETS: "0123456789"   # alleen deze handset(s) tonen HA-regels; leeg = alle
       # DEGREE_SIGN: ""             # als ° niet goed op de handset komt
     command: >
       sh -c "pip install --quiet --root-user-action=ignore flask requests tzdata gunicorn &&
