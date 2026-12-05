@@ -5,9 +5,10 @@ A small self-hosted replacement for the discontinued Gigaset **Info Services** (
 <p>
   <img src="media/Gigaset_was_loopt.jpg" width="260" alt="Handset screensaver: date, temperature, weather, rain forecast and 'Was loopt'">
   <img src="media/Gigaset_was+vaat_loopt.jpg" width="260" alt="Handset screensaver with two status lines: 'Was loopt' and 'Vaatwas loopt'">
+  <img src="media/Gigaset_was+vaat_klaar.jpg" width="260" alt="Handset screensaver with 'Was klaar' and 'Vaatwas klaar'">
 </p>
 
-The texts on the handset are in Dutch ("Was loopt" = washing machine running, "Droog tot 22:00" = dry until 22:00). The status texts come from Home Assistant, so you can use any language there. The weather texts are in `app.py`.
+The texts on the handset are in Dutch ("Was loopt" = washing machine running, "klaar" = done, "Droog tot 22:00" = dry until 22:00). The status texts come from Home Assistant, so you can use any language there. The weather texts are in `app.py`.
 
 Tested with a **Gigaset N300A IP** base (web UI "COMFORT 5xxA IP", firmware 42.259) and **Comfort 550HX** handsets.
 
@@ -50,7 +51,9 @@ docker compose up -d
 curl http://localhost:8100/info/request.do
 ```
 
-`docker-compose.yml` uses the stock `python:3.12-slim` image, mounts this folder and installs Flask when it starts. No build is needed. It is limited to 128 MB of memory.
+`docker-compose.yml` pulls the image `ghcr.io/piair/gigaset-info:latest`, which GitHub Actions builds on every push to `main`. The image runs as an unprivileged user, includes a health check, and uses about 45 MB of memory. The compose file limits it to 128 MB. To update: `docker compose pull && docker compose up -d`.
+
+To build it yourself instead: `docker build -t gigaset-info .`
 
 ### 2. Network
 

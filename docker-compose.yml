@@ -1,19 +1,14 @@
-# Proefopstelling Gigaset Info Services (NL weer + HA-statusregels).
-# app.py staat naast dit bestand; de container installeert bij het starten Flask.
-# Geen eigen image: pas als de opzet bevalt een GHCR-image maken.
+# Gigaset Info Services (NL weer + HA-statusregels).
+# De image wordt door GitHub Actions gebouwd (ghcr.io/piair/gigaset-info); hier alleen ophalen.
+# Bijwerken: docker compose pull && docker compose up -d
 services:
   gigaset-info-HA:
-    image: python:3.12-slim
+    image: ghcr.io/piair/gigaset-info:latest
     container_name: gigaset-info-HA
-    working_dir: /app
-    volumes:
-      - ./:/app:ro   # hele map, niet één bestand: anders ziet de container een vervangen app.py soms niet
     env_file: .env
     environment:
-      # LAT: "52.00"   # <-- eigen locatie invullen
-      # LON: "5.00"    # <-- eigen locatie invullen
+      # LAT en LON staan in .env (zie example.env)
       TZ_NAME: "Europe/Amsterdam"
-      PYTHONUNBUFFERED: "1"
       # TEST_PAGE: "1"   # diagnose: wisselt elke minuut tussen testpagina A en B; weghalen voor normaal gebruik
       # Layout testen zonder HA. LET OP: DEMO_LINES gaat vóór HA; weghalen zodra HA_TOKEN er is:
       # DEMO_LINES: "Was klaar 14:32|Vaatwas klaar"
@@ -23,9 +18,6 @@ services:
       # HA_URL en HA_TOKEN staan in .env (zie example.env), niet in git
       # HA_HANDSETS: "0123456789"   # alleen deze handset(s) tonen HA-regels; leeg = alle
       # DEGREE_SIGN: ""             # als ° niet goed op de handset komt
-    command: >
-      sh -c "pip install --quiet --root-user-action=ignore flask requests tzdata gunicorn &&
-             gunicorn -b 0.0.0.0:8000 -w 1 app:app --access-logfile -"
     ports:
       - "8100:8000"
     mem_limit: 128m
